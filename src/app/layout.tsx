@@ -26,7 +26,7 @@ export default function RootLayout({
         {/* 表示回数の計測。URLの ? 以降は送らない */}
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
         <Script id="ga" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});`}
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set',{page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});gtag('js',new Date());gtag('config','${GA_ID}');`}
         </Script>
       </body>
     </html>
