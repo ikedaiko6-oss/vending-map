@@ -3,7 +3,7 @@ export default function PrivacyPage() {
     <div className="max-w-2xl mx-auto px-6 py-12">
       <h1 className="text-2xl font-bold mb-6">プライバシーポリシー</h1>
 
-      <p className="text-sm text-gray-500 mb-8">最終更新日：2026年5月1日</p>
+      <p className="text-sm text-gray-500 mb-8">最終更新日：2026年12月31日</p>
 
       <section className="mb-6">
         <h2 className="text-lg font-semibold mb-2">1. 収集する情報</h2>
@@ -26,6 +26,8 @@ export default function PrivacyPage() {
         <h2 className="text-lg font-semibold mb-2">3. 情報の管理</h2>
         <p className="text-gray-700">
           データはSupabase（supabase.com）のサービスを利用して安全に保管されます。
+          また、ページの表示回数を知るためにGoogle アナリティクスを利用し、Cookieを使います。
+          名前・メールアドレス・登録した内容はGoogle アナリティクスへ送信しません。
         </p>
       </section>
 

@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
+
+const GA_ID = "G-E8X7NQ54EC";
 
 export const metadata: Metadata = {
   title: "自販機マップ",
@@ -18,7 +21,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className="h-full">
-      <body className="h-full">{children}</body>
+      <body className="h-full">
+        {children}
+        {/* 表示回数の計測。URLの ? 以降は送らない */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="ga" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{page_location:location.origin+location.pathname,page_referrer:document.referrer.split(/[?#]/)[0]});`}
+        </Script>
+      </body>
     </html>
   );
 }
